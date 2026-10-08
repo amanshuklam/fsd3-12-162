@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monsoon in Village</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #234;
+            background: #f7fbf5;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        nav {
+            height: 75px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 7%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 35px;
+        }
+
+        .logo h2 {
+            color: #145c3b;
+            font-size: 22px;
+        }
+
+        .logo p {
+            font-size: 12px;
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #16804f;
+        }
+
+        .rain-btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            background: #146b45;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ================= HERO ================= */
+
+        .hero {
+            min-height: 620px;
+            background:
+                linear-gradient(rgba(0,50,35,0.38), rgba(0,40,25,0.55)),
+                url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1800&q=85");
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding: 0 8%;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 65px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 30px;
+            background: #16804f;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            background: #0c5435;
+            transform: translateY(-3px);
+        }
+
+        /* ================= GENERAL ================= */
+
+        section {
+            padding: 80px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 38px;
+            color: #145c3b;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 17px;
+        }
+
+        /* ================= VILLAGE LIFE ================= */
+
+        .village-container {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .village-text h2 {
+            font-size: 38px;
+            color: #145c3b;
+            margin-bottom: 20px;
+        }
+
+        .village-text > p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            padding: 25px;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #145c3b;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .village-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        /* ================= BENEFITS ================= */
+
+        .benefits {
+            background: #eaf5ed;
+        }
+
+        .benefit-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .benefit-box {
+            padding: 30px;
+        }
+
+        .benefit-box h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #145c3b;
+        }
+
+        .benefit-box ul {
+            list-style: none;
+        }
+
+        .benefit-box li {
+            margin: 18px 0;
+            font-size: 17px;
+            color: #444;
+        }
+
+        .benefit-box li::before {
+            content: "✓";
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 25px;
+            height: 25px;
+            background: #16804f;
+            color: white;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+
+        .challenges li::before {
+            content: "!";
+            background: #d88919;
+        }
+
+        /* ================= GALLERY ================= */
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+            border-radius: 15px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            background: linear-gradient(transparent, rgba(0,0,0,0.75));
+        }
+
+        /* ================= QUOTE ================= */
+
+        .quote {
+            background:
+                linear-gradient(rgba(10,70,45,0.8), rgba(10,70,45,0.8)),
+                url("https://images.unsplash.com/photo-1534088568595-a066f410bcda?auto=format&fit=crop&w=1600&q=80");
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: white;
+            padding: 100px 10%;
+        }
+
+        .quote h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .quote p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.7;
+        }
+
+        /* ================= CONTACT ================= */
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact-box {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+        }
+
+        .contact-box textarea {
+            height: 120px;
+            resize: none;
+        }
+
+        .submit-btn {
+            padding: 14px 30px;
+            background: #146b45;
+            border: none;
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #073d29;
+            color: white;
+            padding: 40px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer h2 {
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: #c7ded3;
+        }
+
+        .social {
+            display: flex;
+            gap: 15px;
+            font-size: 22px;
+        }
+
+        /* ================= RAIN EFFECT ================= */
+
+        .rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+        }
+
+        .drop {
+            position: absolute;
+            width: 2px;
+            height: 20px;
+            background: rgba(255,255,255,0.7);
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-30px);
+            }
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width: 900px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .village-container,
+            .benefit-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .rain-btn {
+                display: none;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+
+            .hero {
+                min-height: 550px;
+                padding: 0 7%;
+            }
+
+            .hero h1 {
+                font-size: 40px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 220px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- RAIN EFFECT -->
+    <div class="rain" id="rain"></div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav>
+
+        <div class="logo">
+            <div class="logo-icon">🌧️</div>
+
+            <div>
+                <h2>Monsoon in Village</h2>
+                <p>Rain brings life to rural India</p>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#life">Village Life</a></li>
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+        <button class="rain-btn" onclick="startRain()">
+            🌧️ Feel the Monsoon
+        </button>
+
+    </nav>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Monsoon<br>in Village</h1>
+
+            <p>
+                The season of rain, green fields, happy farmers
+                and a new hope for every village home.
+            </p>
+
+            <a href="#life" class="hero-btn">
+                Explore Village Life →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= VILLAGE LIFE ================= -->
+
+    <section id="life">
+
+        <div class="village-container">
+
+            <div class="village-text">
+
+                <h2>Life in the Village During Monsoon</h2>
+
+                <p>
+                    When the monsoon arrives, the entire village changes.
+                    Dry land becomes green, ponds fill with water,
+                    farmers return to their fields and the smell of
+                    wet soil fills the air.
+                </p>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <div class="icon">🌱</div>
+                        <h3>Farming</h3>
+                        <p>
+                            Farmers sow crops such as paddy,
+                            maize and soybean.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">🏠</div>
+                        <h3>Village Homes</h3>
+                        <p>
+                            Families enjoy the cool weather
+                            and spend more time together.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">👨‍👩‍👧‍👦</div>
+                        <h3>Community Life</h3>
+                        <p>
+                            Children play in the rain and
+                            villagers come together.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <div class="icon">💧</div>
+                        <h3>Water Sources</h3>
+                        <p>
+                            Ponds, wells and rivers receive
+                            fresh rainwater.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="village-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1533130061792-64b345e4a833?auto=format&fit=crop&w=1000&q=80"
+                    alt="Village farming during monsoon">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= BENEFITS ================= -->
+
+    <section class="benefits" id="benefits">
+
+        <div class="section-title">
+
+            <h2>Monsoon: Benefits & Challenges</h2>
+
+            <p>
+                Rain brings both opportunities and difficulties
+                to rural communities.
+            </p>
+
+        </div>
+
+        <div class="benefit-container">
+
+            <div class="benefit-box">
+
+                <h2>🌿 Benefits</h2>
+
+                <ul>
+                    <li>Good crop growth for farmers</li>
+                    <li>Replenishes groundwater</li>
+                    <li>Fills ponds, rivers and lakes</li>
+                    <li>Makes the landscape green</li>
+                    <li>Provides relief from summer heat</li>
+                </ul>
+
+            </div>
+
+            <div class="benefit-box challenges">
+
+                <h2>🌧️ Challenges</h2>
+
+                <ul>
+                    <li>Flooding and waterlogging</li>
+                    <li>Damage to roads and houses</li>
+                    <li>Difficulty in transportation</li>
+                    <li>Water-borne diseases</li>
+                    <li>Crop damage due to excessive rain</li>
+                </ul>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= GALLERY ================= -->
+
+    <section id="gallery">
+
+        <div class="section-title">
+
+            <h2>Moments from Village Monsoon</h2>
+
+            <p>
+                Rain, green fields and simple village life.
+            </p>
+
+        </div>
+
+        <div class="gallery">
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=80"
+                    alt="Green fields">
+
+                <div class="gallery-caption">
+                    🌾 Green Fields
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80"
+                    alt="Rainy landscape">
+
+                <div class="gallery-caption">
+                    🏡 Village in Rain
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"
+                    alt="Nature">
+
+                <div class="gallery-caption">
+                    🌧️ Rainy Day
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=80"
+                    alt="Waterfall">
+
+                <div class="gallery-caption">
+                    💧 Fresh Water
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+                    alt="Green nature">
+
+                <div class="gallery-caption">
+                    🌳 Freshness Everywhere
+                </div>
+
+            </div>
+
+
+            <div class="gallery-item">
+
+                <img
+                    src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+                    alt="Landscape">
+
+                <div class="gallery-caption">
+                    🌿 Beautiful Nature
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= QUOTE ================= -->
+
+    <section class="quote">
+
+        <h2>“When the Rain Comes, Life Blooms.”</h2>
+
+        <p>
+            Monsoon is not just a season in the village.
+            It is a celebration of nature, farming, water
+            and new beginnings.
+        </p>
+
+    </section>
+
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact" class="contact">
+
+        <div class="section-title">
+
+            <h2>Share Your Monsoon Story</h2>
+
+            <p>
+                Tell us about your favorite memories of the rainy season.
+            </p>
+
+        </div>
+
+        <div class="contact-box">
+
+            <input type="text" id="name" placeholder="Your Name">
+
+            <input type="email" id="email" placeholder="Your Email">
+
+            <textarea id="message"
+                placeholder="Write your monsoon story..."></textarea>
+
+            <button class="submit-btn" onclick="submitForm()">
+                Send Story
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div>
+
+            <h2>🌧️ Monsoon in Village</h2>
+
+            <p>
+                Nature • Farmers • Village Life
+            </p>
+
+        </div>
+
+        <div class="social">
+            🌿 &nbsp; 🌧️ &nbsp; 🌾
+        </div>
+
+    </footer>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        // Create rain drops
+        function createRain() {
+
+            const rain = document.getElementById("rain");
+
+            rain.innerHTML = "";
+
+            for (let i = 0; i < 120; i++) {
+
+                const drop = document.createElement("div");
+
+                drop.classList.add("drop");
+
+                drop.style.left = Math.random() * 100 + "%";
+
+                drop.style.animationDuration =
+                    (0.5 + Math.random() * 0.8) + "s";
+
+                drop.style.animationDelay =
+                    Math.random() * 2 + "s";
+
+                rain.appendChild(drop);
+            }
+        }
+
+
+        // Rain button
+        function startRain() {
+
+            const rain = document.getElementById("rain");
+
+            createRain();
+
+            rain.style.display = "block";
+
+            setTimeout(function () {
+
+                rain.style.display = "none";
+
+            }, 5000);
+        }
+
+
+        // Contact form
+        function submitForm() {
+
+            const name = document.getElementById("name").value;
+
+            const message = document.getElementById("message").value;
+
+            if (name === "" || message === "") {
+
+                alert("Please enter your name and story.");
+
+                return;
+            }
+
+            alert(
+                "Thank you, " + name +
+                "! Your monsoon story has been received 🌧️🌾"
+            );
+
+            document.getElementById("name").value = "";
+            document.getElementById("email").value = "";
+            document.getElementById("message").value = "";
+        }
+
+    </script>
+
+</body>
+</html>

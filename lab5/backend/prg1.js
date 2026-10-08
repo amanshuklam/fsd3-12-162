@@ -1,30 +1,51 @@
 import express from "express"
 
-const app = express()
+const app = express();
 
 
-app.get("/", (req, res) => {
-    //res.send("Hello from express");
-    //res.send("<h1>Hello from express</h1>");
-res.send(`
-<h1>Hello from express</h1>
-<h2> This is my first express app</h2>
-<h3> This is my first express app</h3>
+// app.get("/", (req, res) => {
+//     res.send("hey how are you sir what you wnat to doing is this all right ")
+// })
 
-    `
-
-
-);
+app.get("/home", (req, res) => {
+    res.send("i am home ")
 
 })
 
-
-app.get("/about", (req, res) => {
-    res.send("<h1>About page</h1>");
-});
-
-
-app.listen(3000, () => {
-    console.log("server is running on the port of 3000")
+app.get("/contact", (req, res)=> {
+    res.send("i am contacst page")
 })
- 
+
+app.get("/product" , (req, res)=> {
+    const product = {
+        id: 1, 
+        name: "aman", 
+        price: 324423,
+    };
+
+
+    res.send(product)
+})
+
+
+// app.get("/", (req , res)=> {
+//     res.send("<h1> tera bhai hai na fir </h1>")
+// })
+
+
+// app.get("/", (req, res)=> {
+
+//     res.send( 
+//     `<h1> hey </h1>
+//     <h2> how are you </h2>
+//     <h3> Kaise ho bhai </h3>
+    
+//     `
+
+//     )
+// })
+
+
+app.listen(3000, ()=> {
+    console.log("server is running ")
+})

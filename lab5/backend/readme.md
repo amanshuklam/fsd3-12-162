@@ -11,8 +11,7 @@ Step 1.  create project folder
 -change type `type :"module"`
 - change script
 ```
-script:{
-
-
-    
-}
+## 
+in express we can add any static html pages with the help express.static method
+when we hae to execute some function before server execution the we use middle ware
+app.use always applied to insert any middle ware 

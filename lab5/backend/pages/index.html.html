@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexAcademy - Next-Gen Online Coaching & Test Prep</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        accent: {
+                            amber: '#f59e0b',
+                            emerald: '#10b981',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Google Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .dark .glass-card {
+            background: rgba(17, 24, 39, 0.85);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 flex flex-col min-h-screen transition-colors duration-300">
+
+    <!-- STICKY NAVBAR -->
+    <header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/30">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">ApexAcademy</span>
+                        <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400 -mt-1">Excellence Unleashed</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium">
+                    <button onclick="navigateTo('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-house mr-1.5 opacity-70"></i>Home
+                    </button>
+                    <button onclick="navigateTo('courses')" id="nav-courses" class="nav-btn px-4 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-book-open mr-1.5 opacity-70"></i>Courses
+                    </button>
+                    <button onclick="navigateTo('about')" id="nav-about" class="nav-btn px-4 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-circle-info mr-1.5 opacity-70"></i>About Us
+                    </button>
+                    <button onclick="navigateTo('results')" id="nav-results" class="nav-btn px-4 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-trophy mr-1.5 opacity-70"></i>Results & Reviews
+                    </button>
+                    <button onclick="navigateTo('contact')" id="nav-contact" class="nav-btn px-4 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-headset mr-1.5 opacity-70"></i>Contact & Demo
+                    </button>
+                </nav>
+
+                <!-- Actions Right (Theme Toggle & CTA) -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <button id="themeToggleBtn" onclick="toggleDarkMode()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+                        <i id="themeIcon" class="fa-solid fa-moon"></i>
+                    </button>
+                    <button onclick="openDemoModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold text-sm shadow-md shadow-blue-500/25 transition transform active:scale-95">
+                        <i class="fa-regular fa-calendar-check mr-2"></i>Book Free Demo
+                    </button>
+                </div>
+
+                <!-- Mobile Hamburger Toggle -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button id="themeToggleMobile" onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">
+                        <i id="themeIconMobile" class="fa-solid fa-moon"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none">
+                        <i id="hamburgerIcon" class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-6 space-y-2 shadow-xl">
+            <button onclick="navigateTo('home')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-house text-blue-500 w-5"></i> Home
+            </button>
+            <button onclick="navigateTo('courses')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-book-open text-blue-500 w-5"></i> Courses
+            </button>
+            <button onclick="navigateTo('about')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-circle-info text-blue-500 w-5"></i> About Us
+            </button>
+            <button onclick="navigateTo('results')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-trophy text-blue-500 w-5"></i> Results & Testimonials
+            </button>
+            <button onclick="navigateTo('contact')" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-lg text-slate-700 dark:text-slate-200 font-medium hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3">
+                <i class="fa-solid fa-headset text-blue-500 w-5"></i> Contact & Booking
+            </button>
+            <div class="pt-2">
+                <button onclick="openDemoModal()" class="w-full py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold shadow-md flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-calendar-check"></i> Book Free Demo Class
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT AREA FOR SPA PAGES -->
+    <main class="flex-grow">
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 1: HOME PAGE -->
+        <!-- ========================================================================= -->
+        <div id="page-home" class="view-page">
+            <!-- Hero Section -->
+            <section class="relative overflow-hidden bg-gradient-to-b from-blue-50/50 via-white to-transparent dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 pt-12 pb-20 lg:pt-20 lg:pb-28">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        <!-- Hero Left Content -->
+                        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100 dark:bg-blue-950/80 border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                Admissions Open for Academic Year 2026-27
+                            </div>
+                            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
+                                Master JEE, NEET & Board Exams with <span class="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 dark:from-blue-400 dark:via-indigo-400 dark:to-purple-400 bg-clip-text text-transparent">Top Rankers</span>
+                            </h1>
+                            <p class="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0">
+                                Live interactive classes, personalized AI study roadmaps, 1-on-1 doubt clearing, and top-tier faculty. Start your path to AIR Rank #1 today!
+                            </p>
+                            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                                <button onclick="navigateTo('courses')" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold shadow-lg shadow-blue-500/30 transition transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                                    <i class="fa-solid fa-compass"></i> Explore Courses
+                                </button>
+                                <button onclick="openDemoModal()" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold transition flex items-center justify-center gap-2 shadow-sm">
+                                    <i class="fa-solid fa-circle-play text-blue-600 dark:text-blue-400"></i> Book Free Live Demo
+                                </button>
+                            </div>
+                            <!-- Trust badges -->
+                            <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-slate-500 dark:text-slate-400">
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> 100% Live Interactive</span>
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> Daily Doubt Solving</span>
+                                <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-emerald-500"></i> All India Test Series</span>
+                            </div>
+                        </div>
+
+                        <!-- Hero Right Visual Card -->
+                        <div class="lg:col-span-5">
+                            <div class="relative mx-auto max-w-md lg:max-w-none">
+                                <!-- Glowing backdrop -->
+                                <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-3xl blur-xl opacity-30 animate-pulse"></div>
+                                <div class="relative bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-slate-700">
+                                    <div class="flex items-center justify-between pb-6 border-b border-slate-100 dark:border-slate-700">
+                                        <div class="flex items-center gap-3">
+                                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=150" alt="Student" class="w-12 h-12 rounded-full object-cover border-2 border-blue-500">
+                                            <div>
+                                                <h4 class="font-bold text-slate-900 dark:text-white text-sm">Ananya Sharma</h4>
+                                                <p class="text-xs text-slate-500 dark:text-slate-400">JEE Advanced AIR 42 (2025)</p>
+                                            </div>
+                                        </div>
+                                        <span class="bg-amber-100 dark:bg-amber-950/70 text-amber-600 dark:text-amber-400 font-extrabold text-xs px-2.5 py-1 rounded-lg">99.8%ile</span>
+                                    </div>
+                                    <blockquote class="my-6 text-sm italic text-slate-600 dark:text-slate-300">
+                                        "ApexAcademy's daily test series and interactive doubt resolution completely changed my JEE preparation strategy. The mentors are top notch!"
+                                    </blockquote>
+                                    <!-- Mini Course Preview Banner -->
+                                    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
+                                        <div>
+                                            <p class="text-xs uppercase tracking-wider text-blue-600 font-bold">Upcoming Batch</p>
+                                            <p class="text-sm font-semibold text-slate-800 dark:text-white">JEE Main 2027 Fast Track</p>
+                                        </div>
+                                        <button onclick="navigateTo('courses')" class="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-medium transition">
+                                            View Details
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Stats Counter Grid -->
+            <section class="py-12 bg-white dark:bg-slate-800 border-y border-slate-200 dark:border-slate-700">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div class="p-4">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-blue-600 dark:text-blue-400 mb-1">25,000+</div>
+                            <div class="text-sm font-medium text-slate-600 dark:text-slate-400">Students Enrolled</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-emerald-500 mb-1">98.4%</div>
+                            <div class="text-sm font-medium text-slate-600 dark:text-slate-400">Selection Success Rate</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-amber-500 mb-1">150+</div>
+                            <div class="text-sm font-medium text-slate-600 dark:text-slate-400">IITian & AIIMS Mentors</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-purple-600 dark:text-purple-400 mb-1">4.9 ★</div>
+                            <div class="text-sm font-medium text-slate-600 dark:text-slate-400">Average Student Rating</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Study Planner / Test Prep Widget -->
+            <section class="py-16 bg-slate-100/70 dark:bg-slate-900">
+                <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center mb-10">
+                        <span class="text-blue-600 font-semibold text-xs uppercase tracking-widest">Interactive Tool</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Generate Your Custom Study Roadmap</h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm max-w-xl mx-auto mt-2">Select your goal target and daily study hours to get an instant recommended daily preparation breakdown.</p>
+                    </div>
+
+                    <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-200 dark:border-slate-700">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Target Exam</label>
+                                <select id="widgetExamSelect" onchange="generateStudyPlan()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-medium focus:ring-2 focus:ring-blue-500">
+                                    <option value="JEE">JEE Main & Advanced</option>
+                                    <option value="NEET">NEET Medical UG</option>
+                                    <option value="FOUNDATION">Foundation (Class 8th-10th)</option>
+                                    <option value="CUET">CUET & Olympiads</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Daily Dedicated Hours (<span id="hoursVal">5</span> hrs)</label>
+                                <input type="range" id="widgetHoursInput" min="2" max="10" value="5" oninput="document.getElementById('hoursVal').innerText = this.value; generateStudyPlan();" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-600 mt-3">
+                            </div>
+                        </div>
+
+                        <!-- Generated Schedule Output -->
+                        <div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+                            <h4 class="text-sm font-bold text-slate-800 dark:text-slate-200 mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-blue-600"></i> Recommended Daily Time Allocation:
+                            </h4>
+                            <div id="studyPlanOutput" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <!-- Populated dynamically by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Featured Courses Overview -->
+            <section class="py-16 bg-white dark:bg-slate-800">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                        <div>
+                            <span class="text-blue-600 font-semibold text-xs uppercase tracking-widest">Our Programs</span>
+                            <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Featured Coaching Batches</h2>
+                        </div>
+                        <button onclick="navigateTo('courses')" class="mt-4 md:mt-0 text-blue-600 dark:text-blue-400 font-semibold text-sm hover:underline flex items-center gap-1">
+                            View All Courses <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </button>
+                    </div>
+
+                    <div id="homeFeaturedCoursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Rendered by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quick Testimonials Section -->
+            <section class="py-16 bg-slate-50 dark:bg-slate-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-blue-600 font-semibold text-xs uppercase tracking-widest">Testimonials</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Loved by Rankers Across India</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex text-amber-400 gap-1 text-sm mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6">"The structured mock tests and instant AI rank prediction helped me spot weak chapters early. I cleared NEET in my first attempt!"</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center text-sm">
+                                    RP
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-sm text-slate-900 dark:text-white">Rohan Patel</h5>
+                                    <p class="text-xs text-slate-500">NEET Score: 695/720</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex text-amber-400 gap-1 text-sm mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6">"Physics faculty explained tough rotation mechanics concepts with real-life 3D visualizations. Truly top tier learning environment."</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 font-bold flex items-center justify-center text-sm">
+                                    SV
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-sm text-slate-900 dark:text-white">Sneha Verma</h5>
+                                    <p class="text-xs text-slate-500">JEE Advanced AIR 118</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700">
+                            <div class="flex text-amber-400 gap-1 text-sm mb-4">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <p class="text-slate-600 dark:text-slate-300 text-sm mb-6">"Foundation course in Class 10 built my math logic so strong that Class 11 Physics felt effortless. Highly recommend ApexAcademy!"</p>
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-700 font-bold flex items-center justify-center text-sm">
+                                    AK
+                                </div>
+                                <div>
+                                    <h5 class="font-bold text-sm text-slate-900 dark:text-white">Aarav Kulkarni</h5>
+                                    <p class="text-xs text-slate-500">Class 10 CBSE 98.6%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 2: COURSES PAGE -->
+        <!-- ========================================================================= -->
+        <div id="page-courses" class="view-page hidden">
+            <section class="py-12 bg-slate-900 text-white relative">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold">Explore Academic Courses</h1>
+                    <p class="text-slate-300 mt-2 max-w-xl mx-auto text-sm">Choose from live batches tailored for competitive exams and foundation excellence.</p>
+                </div>
+            </section>
+
+            <section class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Search & Filters Header -->
+                <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
+                    <!-- Search Bar -->
+                    <div class="relative w-full md:w-96">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="courseSearchInput" oninput="filterCourses()" placeholder="Search course, exam or mentor..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <!-- Category Filter Tabs -->
+                    <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                        <button onclick="setCourseFilter('ALL')" id="filter-ALL" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm transition">All Batches</button>
+                        <button onclick="setCourseFilter('JEE')" id="filter-JEE" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Engineering / JEE</button>
+                        <button onclick="setCourseFilter('NEET')" id="filter-NEET" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Medical / NEET</button>
+                        <button onclick="setCourseFilter('FOUNDATION')" id="filter-FOUNDATION" class="filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">Foundation (8-10)</button>
+                    </div>
+                </div>
+
+                <!-- Course Cards Grid Container -->
+                <div id="coursesCatalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 3: ABOUT US PAGE -->
+        <!-- ========================================================================= -->
+        <div id="page-about" class="view-page hidden">
+            <section class="py-12 bg-gradient-to-r from-blue-900 to-indigo-900 text-white">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mb-4">Empowering Tomorrow's Achievers</h1>
+                    <p class="text-blue-100 max-w-2xl mx-auto text-sm sm:text-base">Founded by IITians and Senior Doctors, ApexAcademy is transforming online learning with live interactive classrooms and personalized learning paths.</p>
+                </div>
+            </section>
+
+            <!-- Mission, Vision & Core Values -->
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Our Mission</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">To democratize top-tier coaching education by providing every aspiring student access to world-class mentors and interactive tools from anywhere.</p>
+                    </div>
+
+                    <div class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Our Vision</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">To build India’s most trusted online academy where conceptual clarity meets continuous innovation, shaping future leaders in STEM and Medicine.</p>
+                    </div>
+
+                    <div class="p-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm text-center">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Core Values</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Student-centric empathy, uncompromising teaching quality, analytical rigor, and complete transparency in student progress tracking.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Faculty / Tutors Showcase -->
+            <section class="py-16 bg-slate-100 dark:bg-slate-800/50">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="text-center max-w-2xl mx-auto mb-12">
+                        <span class="text-blue-600 font-semibold text-xs uppercase tracking-widest">Expert Educator Team</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Learn From Eminent Tutors</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- Faculty 1 -->
+                        <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=400" alt="Dr. R. K. Verma" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-6">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">Dr. R. K. Verma</h4>
+                                <p class="text-xs text-blue-600 font-semibold mb-2">Senior Physics Faculty (Ex-IIT Delhi)</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">16+ years teaching JEE Advanced Physics. Mentored 40+ Top 100 AIR rankers.</p>
+                                <span class="text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">Physics Specialist</span>
+                            </div>
+                        </div>
+
+                        <!-- Faculty 2 -->
+                        <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition">
+                            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80&w=400" alt="Prof. Sunita Rao" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-6">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">Prof. Sunita Rao</h4>
+                                <p class="text-xs text-blue-600 font-semibold mb-2">Head of Chemistry (M.Sc Gold Medalist)</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Organic Chemistry wizard known for simple memory tricks & mechanism shortcuts.</p>
+                                <span class="text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">Organic & Physical Chem</span>
+                            </div>
+                        </div>
+
+                        <!-- Faculty 3 -->
+                        <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Dr. Priya Nair" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-6">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">Dr. Priya Nair</h4>
+                                <p class="text-xs text-blue-600 font-semibold mb-2">Biology Faculty (AIIMS New Delhi)</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">NEET Botany & Zoology master. Author of top-rated NCERT breakdown guides.</p>
+                                <span class="text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">NEET Biology Expert</span>
+                            </div>
+                        </div>
+
+                        <!-- Faculty 4 -->
+                        <div class="group bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition">
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Er. Amit Gupta" class="w-full h-56 object-cover group-hover:scale-105 transition duration-300">
+                            <div class="p-6">
+                                <h4 class="font-bold text-slate-900 dark:text-white text-lg">Er. Amit Gupta</h4>
+                                <p class="text-xs text-blue-600 font-semibold mb-2">Mathematics Lead (IIT Bombay)</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Calculus & Algebra expert with short-cut problem solving methodology.</p>
+                                <span class="text-[11px] font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-lg">Higher Mathematics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Milestones Timeline -->
+            <section class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-3xl font-extrabold text-center mb-12">Our Growth Journey</h2>
+                <div class="space-y-8 relative before:absolute before:inset-0 before:left-1/2 before:-ml-px before:w-0.5 before:bg-slate-200 dark:before:bg-slate-700">
+                    
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold shrink-0 z-10 shadow-md">2021</div>
+                        <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Founded as Live Digital Classroom</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Started with 150 students and 4 faculty members focusing on JEE Main math.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-blue-600 text-white font-bold shrink-0 z-10 shadow-md">2023</div>
+                        <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm">Expanded to NEET & Foundation</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Crossed 10,000 active learners with launch of 1-on-1 AI Doubt Resolution module.</p>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+                        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-600 text-white font-bold shrink-0 z-10 shadow-md">2026</div>
+                        <div class="w-[calc(100%-3rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-sm">National Top Ranker Hub</h4>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Over 25,000+ enrolled students with top ranks in JEE AIR 42, 118, and NEET 695/720.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 4: TESTIMONIALS & RESULTS PAGE -->
+        <!-- ========================================================================= -->
+        <div id="page-results" class="view-page hidden">
+            <section class="py-12 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <span class="text-amber-400 text-xs font-bold uppercase tracking-widest">Hall of Fame</span>
+                    <h1 class="text-3xl sm:text-5xl font-extrabold mt-1">Our Stars & Outstanding Results</h1>
+                    <p class="text-slate-300 max-w-xl mx-auto text-sm mt-2">Celebrating our students who turned dedication into top ranks.</p>
+                </div>
+            </section>
+
+            <!-- Wall of Fame Cards -->
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-2xl font-bold mb-8 text-center text-slate-900 dark:text-white">Top Exam Rankers 2025 - 2026</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <div class="bg-gradient-to-b from-amber-50 to-white dark:from-slate-800 dark:to-slate-900 p-6 rounded-2xl border border-amber-200 dark:border-amber-900/50 shadow-md text-center relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-500 text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-full shadow">AIR 42</div>
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200" alt="Ananya" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-amber-400 mt-2 mb-3">
+                        <h4 class="font-extrabold text-slate-900 dark:text-white text-base">Ananya Sharma</h4>
+                        <p class="text-xs text-blue-600 font-bold">JEE Advanced 2025</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">"2-Year Classroom Batch"</p>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-blue-50 to-white dark:from-slate-800 dark:to-slate-900 p-6 rounded-2xl border border-blue-200 dark:border-blue-900/50 shadow-md text-center relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-blue-600 text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-full shadow">NEET 695/720</div>
+                        <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&q=80&w=200" alt="Rohan" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-blue-500 mt-2 mb-3">
+                        <h4 class="font-extrabold text-slate-900 dark:text-white text-base">Rohan Patel</h4>
+                        <p class="text-xs text-emerald-600 font-bold">NEET UG 2025</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">"1-Year Repeater Batch"</p>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-purple-50 to-white dark:from-slate-800 dark:to-slate-900 p-6 rounded-2xl border border-purple-200 dark:border-purple-900/50 shadow-md text-center relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-purple-600 text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-full shadow">AIR 118</div>
+                        <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&q=80&w=200" alt="Sneha" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-purple-500 mt-2 mb-3">
+                        <h4 class="font-extrabold text-slate-900 dark:text-white text-base">Sneha Verma</h4>
+                        <p class="text-xs text-blue-600 font-bold">JEE Advanced 2025</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">"Crash Course + Test Series"</p>
+                    </div>
+
+                    <div class="bg-gradient-to-b from-emerald-50 to-white dark:from-slate-800 dark:to-slate-900 p-6 rounded-2xl border border-emerald-200 dark:border-emerald-900/50 shadow-md text-center relative">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-emerald-600 text-white font-extrabold text-[10px] uppercase px-3 py-1 rounded-full shadow">98.8% CBSE</div>
+                        <img src="https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?auto=format&fit=crop&q=80&w=200" alt="Kavya" class="w-20 h-20 rounded-full mx-auto object-cover border-4 border-emerald-500 mt-2 mb-3">
+                        <h4 class="font-extrabold text-slate-900 dark:text-white text-base">Kavya Nair</h4>
+                        <p class="text-xs text-amber-600 font-bold">Class 10 Boards 2025</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2">"Foundation Class 10"</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Interactive Score Improvement Calculator -->
+            <section class="py-16 bg-slate-100 dark:bg-slate-800/60">
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                        <div class="text-center mb-8">
+                            <span class="text-xs font-bold uppercase text-blue-600 tracking-wider">Predictive Analytics</span>
+                            <h3 class="text-2xl font-bold text-slate-900 dark:text-white mt-1">Interactive Score Boost Estimator</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Estimate your score leap after 6 months of structured Apex mentorship.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Current Average Mock Score (%)</label>
+                                <input type="number" id="currScore" value="55" min="20" max="95" oninput="calculateScoreImprovement()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-medium">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Weekly Live Doubt Hours Attended</label>
+                                <select id="doubtHours" onchange="calculateScoreImprovement()" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 font-medium">
+                                    <option value="1.15">3 to 5 hours / week</option>
+                                    <option value="1.25" selected>6 to 10 hours / week</option>
+                                    <option value="1.35">10+ hours / week</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 p-6 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs uppercase tracking-wider font-semibold opacity-80">Estimated Potential Score Target</p>
+                                <h4 class="text-3xl font-extrabold mt-1" id="projectedScore">82% - 88%</h4>
+                                <p class="text-xs text-blue-100 mt-1">Based on historical student progress data with full batch attendance.</p>
+                            </div>
+                            <button onclick="openDemoModal()" class="px-5 py-3 rounded-xl bg-white text-blue-700 font-bold text-xs hover:bg-blue-50 transition shrink-0">
+                                Start Free Trial To Reach This
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 5: CONTACT & DEMO BOOKING PAGE -->
+        <!-- ========================================================================= -->
+        <div id="page-contact" class="view-page hidden">
+            <section class="py-12 bg-slate-900 text-white text-center">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <h1 class="text-3xl sm:text-5xl font-extrabold">Get In Touch & Book Free Class</h1>
+                    <p class="text-slate-300 max-w-xl mx-auto text-sm mt-2">Have questions or want to speak to an admissions counselor? Reach out today.</p>
+                </div>
+            </section>
+
+            <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    
+                    <!-- Contact Form Column -->
+                    <div class="lg:col-span-7 bg-white dark:bg-slate-800 p-8 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-xl">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6 flex items-center gap-2">
+                            <i class="fa-regular fa-paper-plane text-blue-600"></i> Send Us a Message or Demo Request
+                        </h3>
+                        
+                        <form onsubmit="handleContactSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Student / Parent Name *</label>
+                                    <input type="text" required placeholder="e.g. Rajesh Kumar" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Phone Number *</label>
+                                    <input type="tel" required placeholder="+91 98765 43210" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Email Address</label>
+                                    <input type="email" placeholder="name@example.com" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Target Exam Goal</label>
+                                    <select class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-medium">
+                                        <option>JEE (Main & Advanced)</option>
+                                        <option>NEET Medical</option>
+                                        <option>Class 9th - 10th Foundation</option>
+                                        <option>Class 8th Junior Foundation</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Your Query / Message</label>
+                                <textarea rows="4" placeholder="Tell us how we can help your exam preparation..." class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-md hover:from-blue-700 hover:to-indigo-700 transition">
+                                Submit Counseling Request
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Direct Info & Location Column -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="bg-white dark:bg-slate-800 p-6 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+                            <h4 class="font-bold text-slate-900 dark:text-white text-lg border-b border-slate-100 dark:border-slate-700 pb-3">Admissions Desk Info</h4>
+                            
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Toll Free Support</p>
+                                    <p class="font-semibold text-slate-800 dark:text-slate-200 text-sm">+91 (1800) 123-4567 / +91 98100 98100</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Email Enquiries</p>
+                                    <p class="font-semibold text-slate-800 dark:text-slate-200 text-sm">admissions@apexacademy.edu.in</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Headquarter Learning Hub</p>
+                                    <p class="font-semibold text-slate-800 dark:text-slate-200 text-sm">Plot 45, Knowledge Park II, Education Zone, Sector 62, NCR 201301</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Location Map Placeholder Card -->
+                        <div class="bg-slate-200 dark:bg-slate-800 h-56 rounded-3xl border border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center text-center p-6 relative overflow-hidden">
+                            <i class="fa-solid fa-map-location-dot text-4xl text-slate-400 dark:text-slate-500 mb-2"></i>
+                            <h5 class="font-bold text-slate-700 dark:text-slate-300 text-sm">Interactive Map Location</h5>
+                            <p class="text-xs text-slate-500 max-w-xs mt-1">Visit our hybrid learning center for physical offline doubt solving sessions.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- FAQ Accordion Section -->
+                <div class="mt-20 max-w-4xl mx-auto">
+                    <div class="text-center mb-10">
+                        <span class="text-xs font-bold uppercase text-blue-600 tracking-wider">Frequently Asked Questions</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">Got Questions? We Have Answers</h2>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- FAQ 1 -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                            <button onclick="toggleFaq('faq-1')" class="w-full text-left p-5 font-bold text-slate-800 dark:text-slate-200 flex justify-between items-center text-sm sm:text-base">
+                                <span>How do live interactive classes work?</span>
+                                <i id="faq-icon-faq-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                            </button>
+                            <div id="faq-1" class="hidden p-5 pt-0 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700/50">
+                                Our classes are streamed live in high-definition. Students can raise audio hands, chat live with class teachers, and solve real-time polls during the lecture.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 2 -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                            <button onclick="toggleFaq('faq-2')" class="w-full text-left p-5 font-bold text-slate-800 dark:text-slate-200 flex justify-between items-center text-sm sm:text-base">
+                                <span>What happens if I miss a live class session?</span>
+                                <i id="faq-icon-faq-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                            </button>
+                            <div id="faq-2" class="hidden p-5 pt-0 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700/50">
+                                Every live session is recorded automatically and uploaded to your student portal within 2 hours alongside class PDF notes and annotated whiteboards.
+                            </div>
+                        </div>
+
+                        <!-- FAQ 3 -->
+                        <div class="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden">
+                            <button onclick="toggleFaq('faq-3')" class="w-full text-left p-5 font-bold text-slate-800 dark:text-slate-200 flex justify-between items-center text-sm sm:text-base">
+                                <span>Is there a free trial demo class available before enrollment?</span>
+                                <i id="faq-icon-faq-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                            </button>
+                            <div id="faq-3" class="hidden p-5 pt-0 text-sm text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-700/50">
+                                Yes! You can book a 3-day full access demo pass for any ongoing batch completely free of cost. Click "Book Free Demo" in the top bar to get started.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- GLOBAL MODAL: COURSE SYLLABUS -->
+    <div id="syllabusModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 relative animate-in fade-in zoom-in duration-200">
+            <button onclick="closeSyllabusModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-600 flex items-center justify-center">
+                    <i class="fa-solid fa-book"></i>
+                </div>
+                <div>
+                    <h3 id="modalCourseTitle" class="text-xl font-bold text-slate-900 dark:text-white">Course Syllabus</h3>
+                    <p id="modalCourseSubtitle" class="text-xs text-slate-500">Comprehensive Curriculum Breakdown</p>
+                </div>
+            </div>
+            
+            <div id="modalSyllabusContent" class="space-y-3 my-6 max-h-60 overflow-y-auto pr-2 text-sm text-slate-600 dark:text-slate-300">
+                <!-- Injected via Javascript -->
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-100 dark:border-slate-700">
+                <button onclick="closeSyllabusModal()" class="px-4 py-2 rounded-xl text-slate-600 dark:text-slate-300 font-medium text-xs hover:bg-slate-100 dark:hover:bg-slate-700">Close</button>
+                <button onclick="closeSyllabusModal(); openDemoModal();" class="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-semibold text-xs hover:bg-blue-700 shadow">Enroll in This Batch</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL MODAL: FREE DEMO CLASS BOOKING -->
+    <div id="demoModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 dark:border-slate-700 relative">
+            <button onclick="closeDemoModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-600 dark:hover:text-white text-lg">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            
+            <div class="text-center mb-6">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center mx-auto text-xl mb-3 shadow-lg shadow-blue-500/30">
+                    <i class="fa-regular fa-calendar-check"></i>
+                </div>
+                <h3 class="text-2xl font-extrabold text-slate-900 dark:text-white">Book Free Demo Class</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Get immediate 3-day full access pass to live interactive batches.</p>
+            </div>
+
+            <form onsubmit="handleDemoSubmit(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Full Name</label>
+                    <input type="text" required placeholder="Enter student name" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">WhatsApp / Phone Number</label>
+                    <input type="tel" required placeholder="+91 98765 00000" class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Select Target Course</label>
+                    <select class="w-full rounded-xl border border-slate-300 dark:border-slate-600 p-3 bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm font-medium">
+                        <option>JEE Main & Advanced 2027</option>
+                        <option>NEET Medical Achievers 2026</option>
+                        <option>Foundation Class 10 Board Master</option>
+                        <option>Junior Science Olympiad (8th-9th)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold text-sm shadow-lg shadow-blue-500/25 hover:from-blue-700 hover:to-indigo-700 transition">
+                    Confirm & Get Pass Code
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- GLOBAL FOOTER (Present on all pages) -->
+    <footer class="bg-slate-950 text-slate-300 border-t border-slate-800 pt-16 pb-12 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                
+                <!-- Column 1: Brand & Bio -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3 cursor-pointer" onclick="navigateTo('home')">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="text-2xl font-extrabold tracking-tight text-white">ApexAcademy</span>
+                    </div>
+                    <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+                        India’s premier online coaching platform for JEE, NEET, and Foundation courses. Transforming preparation through live tech-enabled learning.
+                    </p>
+                    <!-- Active Social Media Links -->
+                    <div class="flex items-center space-x-3 pt-2">
+                        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-blue-700 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                        <a href="https://x.com" target="_blank" rel="noopener" aria-label="Twitter" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-sky-500 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-x-twitter"></i>
+                        </a>
+                        <a href="https://telegram.org" target="_blank" rel="noopener" aria-label="Telegram" class="w-9 h-9 rounded-xl bg-slate-900 hover:bg-blue-500 text-slate-300 hover:text-white flex items-center justify-center transition">
+                            <i class="fa-brands fa-telegram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><button onclick="navigateTo('home')" class="hover:text-blue-400 transition">Home</button></li>
+                        <li><button onclick="navigateTo('courses')" class="hover:text-blue-400 transition">All Courses</button></li>
+                        <li><button onclick="navigateTo('about')" class="hover:text-blue-400 transition">About Tutors</button></li>
+                        <li><button onclick="navigateTo('results')" class="hover:text-blue-400 transition">Topper Wall of Fame</button></li>
+                        <li><button onclick="navigateTo('contact')" class="hover:text-blue-400 transition">Admissions Desk</button></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Popular Courses -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Popular Programs</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#" onclick="navigateTo('courses'); setCourseFilter('JEE');" class="hover:text-blue-400 transition">JEE Main FastTrack</a></li>
+                        <li><a href="#" onclick="navigateTo('courses'); setCourseFilter('NEET');" class="hover:text-blue-400 transition">NEET UG Achievers</a></li>
+                        <li><a href="#" onclick="navigateTo('courses'); setCourseFilter('FOUNDATION');" class="hover:text-blue-400 transition">Class 10 CBSE Board</a></li>
+                        <li><a href="#" onclick="navigateTo('courses');" class="hover:text-blue-400 transition">All India Test Series (AITS)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Newsletter -->
+                <div>
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Exam Newsletter</h4>
+                    <p class="text-xs text-slate-400 mb-3">Get exam tips, key notifications, and weekly study revision guides in your inbox.</p>
+                    <form onsubmit="handleNewsletterSubmit(event)" class="space-y-2">
+                        <input type="email" required placeholder="Your email address" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-white focus:ring-1 focus:ring-blue-500">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs transition">Subscribe Free</button>
+                    </form>
+                </div>
+
+            </div>
+
+            <!-- Bottom Copyright bar -->
+            <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 ApexAcademy Online Coaching Ltd. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:underline">Privacy Policy</a>
+                    <a href="#" class="hover:underline">Terms of Service</a>
+                    <a href="#" class="hover:underline">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Data Structures for Courses
+        const COURSES_DATA = [
+            {
+                id: 'jee-2027',
+                title: 'JEE Main & Advanced 2027 Batch',
+                category: 'JEE',
+                badge: 'Most Popular',
+                tutor: 'Dr. R. K. Verma & Team',
+                rating: 4.9,
+                reviews: 1240,
+                duration: '2 Years (Live + Notes)',
+                price: '₹34,999',
+                originalPrice: '₹49,999',
+                syllabus: [
+                    'Physics: Mechanics, Electrodynamics, Modern Physics',
+                    'Chemistry: Organic Reaction Mechanisms, Coordination Chemistry',
+                    'Maths: Calculus, Vectors & 3D, Algebra Shortcuts',
+                    'Weekly 100+ Live Doubt Solving Hours',
+                    '30 Full Length Mock Tests with All India Percentile'
+                ]
+            },
+            {
+                id: 'neet-2026',
+                title: 'NEET Medical Achievers 2026',
+                category: 'NEET',
+                badge: 'Top Rated',
+                tutor: 'Dr. Priya Nair (AIIMS)',
+                rating: 4.9,
+                reviews: 980,
+                duration: '1 Year Full Preparation',
+                price: '₹28,500',
+                originalPrice: '₹38,000',
+                syllabus: [
+                    'Biology: NCERT Complete Line-by-Line Breakdown',
+                    'Physics: High-yield Problem Solving Shortcuts',
+                    'Chemistry: Inorganic Memory Maps & Physical Numerical',
+                    'Daily DPPS with Video Explanations',
+                    'Personal Mentorship by Senior Doctors'
+                ]
+            },
+            {
+                id: 'found-10',
+                title: 'Class 10 CBSE & Foundation Olympiad',
+                category: 'FOUNDATION',
+                badge: 'Class 10 Special',
+                tutor: 'Prof. Sunita Rao',
+                rating: 4.8,
+                reviews: 650,
+                duration: '1 Year Academic Session',
+                price: '₹14,999',
+                originalPrice: '₹22,000',
+                syllabus: [
+                    'Complete CBSE Science & Mathematics Syllabus',
+                    'NTSE & Olympiad Advanced Level Problem Solving',
+                    'Board Exam Sample Paper Masterclass',
+                    'Interactive Virtual Science Lab Experiments'
+                ]
+            },
+            {
+                id: 'jee-crash',
+                title: 'JEE Main 2026 Sprint Crash Course',
+                category: 'JEE',
+                badge: 'Fast Track',
+                tutor: 'Er. Amit Gupta',
+                rating: 4.7,
+                reviews: 420,
+                duration: '90 Days Express Batch',
+                price: '₹8,999',
+                originalPrice: '₹15,000',
+                syllabus: [
+                    'High-Weightage Chapter Quick Revisions',
+                    'Top 1000 Previous Year Questions Solved Live',
+                    'Daily Speed & Accuracy Mock Drill Tests'
+                ]
+            },
+            {
+                id: 'neet-dropper',
+                title: 'NEET 2026 Rank Booster Dropper Batch',
+                category: 'NEET',
+                badge: 'Intensive',
+                tutor: 'Dr. Priya Nair & Team',
+                rating: 4.9,
+                reviews: 810,
+                duration: '1 Year Intensive Coaching',
+                price: '₹26,000',
+                originalPrice: '₹36,000',
+                syllabus: [
+                    'Complete 11th & 12th Syllabus Coverage',
+                    'Focus on Common Mistakes & Negative Marking Control',
+                    'Weekly All-India Level Benchmark Tests'
+                ]
+            },
+            {
+                id: 'found-9',
+                title: 'Class 9th Foundation Champion Batch',
+                category: 'FOUNDATION',
+                badge: 'Early Starter',
+                tutor: 'Apex Senior Tutors',
+                rating: 4.8,
+                reviews: 310,
+                duration: '1 Year Foundation Course',
+                price: '₹12,500',
+                originalPrice: '₹18,000',
+                syllabus: [
+                    'Strong Foundation in Physics, Chemistry, Math & Biology',
+                    'Critical Thinking and Aptitude Building Exercises'
+                ]
+            }
+        ];
+
+        let activeCourseFilter = 'ALL';
+
+        // Initialization on Load
+        window.onload = function() {
+            renderFeaturedCoursesHome();
+            renderCoursesCatalog();
+            generateStudyPlan();
+            calculateScoreImprovement();
+        }
+
+        // SPA Navigation Manager
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.view-page');
+            pages.forEach(p => p.classList.add('hidden'));
+
+            // Show selected page
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            // Update Header Nav Links Active Styles
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('text-blue-600', 'dark:text-blue-400', 'font-bold', 'bg-blue-50', 'dark:bg-slate-800');
+            });
+
+            const activeBtn = document.getElementById('nav-' + pageId);
+            if (activeBtn) {
+                activeBtn.classList.add('text-blue-600', 'dark:text-blue-400', 'font-bold', 'bg-blue-50', 'dark:bg-slate-800');
+            }
+
+            // Close mobile drawer if open
+            document.getElementById('mobileMenu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Dark / Light Theme Toggle
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-moon';
+                document.getElementById('themeIconMobile').className = 'fa-solid fa-moon';
+            } else {
+                html.classList.add('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun text-amber-400';
+                document.getElementById('themeIconMobile').className = 'fa-solid fa-sun text-amber-400';
+            }
+        }
+
+        // Mobile Hamburger Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Render Home Featured Courses
+        function renderFeaturedCoursesHome() {
+            const container = document.getElementById('homeFeaturedCoursesGrid');
+            if (!container) return;
+
+            const featured = COURSES_DATA.slice(0, 3);
+            container.innerHTML = featured.map(course => createCourseCardHTML(course)).join('');
+        }
+
+        // Render Courses Page Catalog
+        function renderCoursesCatalog() {
+            const container = document.getElementById('coursesCatalogGrid');
+            if (!container) return;
+
+            const searchVal = (document.getElementById('courseSearchInput')?.value || '').toLowerCase();
+
+            const filtered = COURSES_DATA.filter(c => {
+                const matchesFilter = (activeCourseFilter === 'ALL' || c.category === activeCourseFilter);
+                const matchesSearch = c.title.toLowerCase().includes(searchVal) || c.tutor.toLowerCase().includes(searchVal);
+                return matchesFilter && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 text-slate-500">
+                        <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                        <p class="font-medium">No courses match your active search or filter.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(course => createCourseCardHTML(course)).join('');
+        }
+
+        // Helper: Generate Course Card Component HTML
+        function createCourseCardHTML(c) {
+            return `
+                <div class="bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300">
+                                ${c.category}
+                            </span>
+                            <span class="text-xs font-bold text-amber-500 flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> ${c.rating} (${c.reviews})
+                            </span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-lg mb-2">${c.title}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-center gap-1">
+                            <i class="fa-solid fa-user-tie text-blue-500"></i> Faculty: ${c.tutor}
+                        </p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4 flex items-center gap-1">
+                            <i class="fa-regular fa-clock text-emerald-500"></i> ${c.duration}
+                        </p>
+                    </div>
+
+                    <div class="p-6 pt-0 border-t border-slate-100 dark:border-slate-700/60 mt-auto">
+                        <div class="flex items-baseline gap-2 my-4">
+                            <span class="text-2xl font-extrabold text-slate-900 dark:text-white">${c.price}</span>
+                            <span class="text-xs text-slate-400 line-through">${c.originalPrice}</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openSyllabusModal('${c.id}')" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+                                View Syllabus
+                            </button>
+                            <button onclick="openDemoModal()" class="px-3 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition shadow-sm">
+                                Enroll Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Course Filter Tabs Handler
+        function setCourseFilter(cat) {
+            activeCourseFilter = cat;
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            });
+
+            const activeBtn = document.getElementById('filter-' + cat);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-blue-600', 'text-white');
+                activeBtn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+            }
+
+            renderCoursesCatalog();
+        }
+
+        function filterCourses() {
+            renderCoursesCatalog();
+        }
+
+        // Interactive Tool 1: Study Planner
+        function generateStudyPlan() {
+            const exam = document.getElementById('widgetExamSelect').value;
+            const hours = parseInt(document.getElementById('widgetHoursInput').value);
+            const output = document.getElementById('studyPlanOutput');
+
+            let conceptHours = Math.round(hours * 0.4 * 10) / 10;
+            let practiceHours = Math.round(hours * 0.4 * 10) / 10;
+            let revisionHours = Math.round((hours - conceptHours - practiceHours) * 10) / 10;
+
+            output.innerHTML = `
+                <div class="p-4 rounded-2xl bg-blue-50 dark:bg-slate-900 border border-blue-200 dark:border-blue-900/50">
+                    <p class="text-xs uppercase font-bold text-blue-600">Concept & Live Class</p>
+                    <p class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">${conceptHours} Hours</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-slate-900 border border-emerald-200 dark:border-emerald-900/50">
+                    <p class="text-xs uppercase font-bold text-emerald-600">DPP & Numerical Practice</p>
+                    <p class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">${practiceHours} Hours</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-amber-50 dark:bg-slate-900 border border-amber-200 dark:border-amber-900/50">
+                    <p class="text-xs uppercase font-bold text-amber-600">Revision & Mock Tests</p>
+                    <p class="text-xl font-extrabold text-slate-900 dark:text-white mt-1">${revisionHours} Hours</p>
+                </div>
+            `;
+        }
+
+        // Interactive Tool 2: Score Calculator
+        function calculateScoreImprovement() {
+            const current = parseFloat(document.getElementById('currScore').value) || 50;
+            const multiplier = parseFloat(document.getElementById('doubtHours').value) || 1.2;
+
+            let projectedLow = Math.min(99, Math.round(current * multiplier));
+            let projectedHigh = Math.min(100, projectedLow + 6);
+
+            document.getElementById('projectedScore').innerText = `${projectedLow}% - ${projectedHigh}%`;
+        }
+
+        // Syllabus Modal Trigger
+        function openSyllabusModal(courseId) {
+            const course = COURSES_DATA.find(c => c.id === courseId);
+            if (!course) return;
+
+            document.getElementById('modalCourseTitle').innerText = course.title;
+            document.getElementById('modalCourseSubtitle').innerText = `Faculty: ${course.tutor} | ${course.duration}`;
+
+            const list = course.syllabus.map(item => `
+                <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-500 mt-1 text-xs"></i>
+                    <span>${item}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('modalSyllabusContent').innerHTML = list;
+            document.getElementById('syllabusModal').classList.remove('hidden');
+        }
+
+        function closeSyllabusModal() {
+            document.getElementById('syllabusModal').classList.add('hidden');
+        }
+
+        // Free Demo Modal Controls
+        function openDemoModal() {
+            document.getElementById('demoModal').classList.remove('hidden');
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demoModal').classList.add('hidden');
+        }
+
+        // Form Submission Handlers
+        function handleDemoSubmit(e) {
+            e.preventDefault();
+            closeDemoModal();
+            showToastNotification("Demo Booking Confirmed! Our academic advisor will contact you on WhatsApp shortly.");
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToastNotification("Thank you for reaching out! Admissions team will call you within 2 hours.");
+        }
+
+        function handleNewsletterSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            showToastNotification("Subscribed! You will receive weekly study guides.");
+        }
+
+        // FAQ Accordion Toggle
+        function toggleFaq(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById('faq-icon-' + id);
+            if (el.classList.contains('hidden')) {
+                el.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                el.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // Toast Notification Helper (replaces prohibited alerts)
+        function showToastNotification(message) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-5 right-5 z-50 bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-slate-700 text-sm font-medium flex items-center gap-3 animate-in slide-in-from-bottom duration-300';
+            toast.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i><span>${message}</span>`;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
