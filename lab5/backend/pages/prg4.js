@@ -17,3 +17,11 @@ app.use((req, res) => {
 })
 
 app.listen(4444, () => console.log('prg4 is running at 4444'));
+
+
+app.use(req,res)=>{
+
+
+    res.status(404).send("<h1> Page not Found </h1>")
+    
+}
